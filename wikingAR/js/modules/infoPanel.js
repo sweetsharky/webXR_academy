@@ -10,6 +10,11 @@ let closeButton;
 let currentPage = "overview";
 let pageHistory = [];
 
+// Transparency-zu-Opaque-Timer für item5, sobald InfoPanel geöffnet wird
+let item5;
+let item5Timer = null;
+let item5StartTimer = null;
+
 const infoPages = {
   overview: {
     title: "Informationsübersicht",
@@ -98,6 +103,7 @@ export function initInfoPanel() {
   infoContent = document.getElementById("info-panel-content");
   backButton = document.getElementById("info-panel-back");
   closeButton = document.getElementById("info-panel-close");
+    item5 = document.querySelector(".item5");
 
   if (!infoPanel || !infoContent) {
     console.warn("Informationspanel konnte nicht initialisiert werden.");
@@ -126,6 +132,8 @@ export function openInfoPanel(pageId = "overview") {
   pageHistory = [];
   infoPanel.style.display = "flex";
 
+    startItem5ReadingTimer();
+
   openInfoPage(pageId, false);
 }
 
@@ -133,6 +141,56 @@ export function closeInfoPanel() {
   if (infoPanel) {
     infoPanel.style.display = "none";
   }
+    resetItem5ReadingTimer();
+}
+
+
+//Timer-Funktionen für item5, damit es nach dem Öffnen des InfoPanels langsam von transparent zu opaque überblendet wird
+function startItem5ReadingTimer() {
+  resetItem5ReadingTimer();
+
+  if (!item5) {
+    item5 = document.querySelector(".item5");
+  }
+
+  if (!item5) return;
+
+  // Erst auf transparent setzen
+  item5.classList.remove("info-reading-complete");
+  item5.classList.add("info-reading-active");
+
+  // Kurze Verzögerung, damit die transparente Ausgangslage
+  // sicher sichtbar ist, bevor die Überblendung startet
+  item5StartTimer = setTimeout(() => {
+    item5.classList.remove("info-reading-active");
+    item5.classList.add("info-reading-complete");
+    
+    // 5 Sekunden hier eingestellt
+    item5Timer = setTimeout(() => {
+      item5.classList.remove("info-reading-complete");
+    }, 5000);
+  }, 50);
+}
+
+function resetItem5ReadingTimer() {
+  if (item5Timer) {
+    clearTimeout(item5Timer);
+    item5Timer = null;
+  }
+
+  if (item5StartTimer) {
+    clearTimeout(item5StartTimer);
+    item5StartTimer = null;
+  }
+
+  if (!item5) {
+    item5 = document.querySelector(".item5");
+  }
+
+  if (!item5) return;
+
+  item5.classList.remove("info-reading-active");
+  item5.classList.remove("info-reading-complete");
 }
 
 export function openInfoPage(pageId, addToHistory = true) {

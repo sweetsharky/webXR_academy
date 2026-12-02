@@ -142,6 +142,22 @@ a, button, input, select {
     justify-content: center;
   }
 
+  /*
+    Transparenz-Animation für item5.
+    Das aktive Informationslesen setzt den Bereich zunächst
+    transparent. Nach Ablauf des Timers wird das ursprüngliche
+    Hintergrundgrau innerhalb von 5 Sekunden vollständig aufgebaut.
+  */
+  .item5.info-reading-active {
+    background-color: rgba(64, 64, 64, 0.20);
+    transition: none;
+  }
+
+  .item5.info-reading-complete {
+    background-color: rgba(64, 64, 64, 1);
+    transition: background-color 5s linear;
+  }
+
     /*
       Das Informationspanel liegt ausschließlich in der linken
       Grid-Spalte und wird daher nicht über das Icon-Panel rechts
@@ -154,6 +170,8 @@ a, button, input, select {
       Das Panel beginnt unter dem oberen item1-Textkasten und endet
       am unteren Bildschirmrand.
     */
+
+    
     .item6 {
       grid-column: 1;
       grid-row: 2 / 4;
