@@ -11,6 +11,7 @@ import { loadModels, models, mixers, updateDebugBoxesVisibilityAndBounds } from 
 import { initInteractions, updateGrabFollowCamera, updatePerFrameCollisionNietplatte } from './modules/interactions.js';
 import { initUI, startTextEngine, initFeedbackListener, updatePerFrameUI } from './modules/ui.js';
 import { initTranSeq, updateTranSeq } from './modules/ft_tranSeq.js';
+import { initInfoPanel } from './modules/infoPanel.js';
 
 // ------------------------------------------------------------
 // Bootstrapping-Reihenfolge --> entspricht Unity's start()!
@@ -19,6 +20,7 @@ initScene();                 // Szene/Kamera/Renderer + Canvas
 initXR(renderer);            // ARButton + Intro/Session Handling
 loadModels(scene);           // GLTFs laden + Registry/Animations
 initUI();    // Buttons/Panels/Video/Modell-Toggles
+initInfoPanel();             // Informationspanel initialisieren
 
 initFeedbackListener();     //für ft_dragTrigger: Feedback bei korrekter Kollision durch aktivieren einiger Eventlistener
 initInteractions(models, camera, renderer); // Rotation/Drag&Drop/Greifen

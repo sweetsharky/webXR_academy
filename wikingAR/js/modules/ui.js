@@ -7,6 +7,7 @@
 
 import { models } from './models.js';
 import { setTransparentState } from './ft_tranSeq.js';
+import { openInfoPanel } from './infoPanel.js';
 
 // Dispatcher für Icon-Buttons
 function handleIconAction(action, event) {
@@ -31,11 +32,13 @@ function handleIconAction(action, event) {
 
     case 'showShip':
       //Funktion einfügen, um beim Klick was auszulösen
+      openInfoPanel('overview');
       break;
 
     case 'showNiet':
       // beliebige Aktion, z. B. Panel öffnen
-      document.querySelector('.item2_1').style.display = 'block';
+      //document.querySelector('.item2_1').style.display = 'block';
+      openInfoPanel('nietplatte');
       break;
   }
 }
@@ -126,6 +129,7 @@ function showPage(pageIndex) {
                       if (currentStep === 5) {
                         document.querySelector('.item2_1').style.display = 'block';
                       } else if (currentStep === 6) {
+                        openInfoPanel('schiffsniet');
                         models["boatPart_wRivets"].visible = true;
                         nextStepButton.style.display = "block";
                       } else if (currentStep === 9) {
