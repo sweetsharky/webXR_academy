@@ -170,6 +170,12 @@ const infoPages = {
             Dein Browser unterstützt kein HTML5-Video.
           </video>
 
+
+          <h3>Steering Ore: Das Steuerruder eines Wikingerschiffs</h3>
+        <video id="Viking_Rudder_komp" width="100%" controls>
+            <source src="/webXR_academy/staticfiles/videos/Viking_Rudder_komp.mp4" type="video/mp4">
+            Dein Browser unterstützt kein HTML5-Video.
+          </video>
       </div>
     `
   },
