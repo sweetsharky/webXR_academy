@@ -32,7 +32,7 @@ function handleIconAction(action, event) {
 
     case 'showShip':
       //Funktion einfügen, um beim Klick was auszulösen
-      openInfoPanel('overview');
+      openInfoPanel('schiff');
       break;
 
     case 'showNiet':
@@ -129,7 +129,7 @@ function showPage(pageIndex) {
                       if (currentStep === 5) {
                         document.querySelector('.item2_1').style.display = 'block';
                       } else if (currentStep === 6) {
-                        openInfoPanel('schiffsniet');
+                        openInfoPanel('overview');
                         models["boatPart_wRivets"].visible = true;
                         nextStepButton.style.display = "block";
                       } else if (currentStep === 9) {
