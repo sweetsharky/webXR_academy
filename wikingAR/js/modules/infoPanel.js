@@ -146,14 +146,20 @@ const infoPages = {
 
     html: `
       <div class="info-panel-content-section">
-      <img
-          class="info-image"
-          src="/webXR_academy/staticfiles/images/chronik_prüm.png"
-          alt="Chronik des Regino von Prüm aus dem Jahr 884"
-        />
-        <p>
-          Die Chronik des Regino von Prüm beschreibt einen Überfall der Wikinger auf Duisburg im Jahr 883.
+                  <p>
+          Wikingerschiffsholzbauteile
         </p>
+              <img
+          class="info-image"
+          src="/webXR_academy/staticfiles/images/wikingerschiffsholz.png"
+          alt="Holz"
+        />
+        
+        <video id="Vikingship_Hull_Hydrodynamic" width="100%" controls>
+            <source src="/webXR_academy/staticfiles/videos/Vikingship_Hull_Hydrodynamic_komp.mp4" type="video/mp4">
+            Dein Browser unterstützt kein HTML5-Video.
+          </video>
+
       </div>
     `
   },
