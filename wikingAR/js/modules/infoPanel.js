@@ -21,21 +21,27 @@ const infoPages = {
 
     html: `
       <div class="info-panel-content-section">
-        <p>Wähle einen Begriff oder ein Objekt aus:</p>
+        <p>Worüber möchtest du mehr erfahren?</p>
+
+        <button class="info-link" data-info-page="restauration">
+          1. Restauration von archaeologischen Funden
+        </button>
+        <br />
 
         <button class="info-link" data-info-page="schiffsniet">
-          Schiffsniete der Wikinger
+          2. Wikingische Schiffsniete
         </button>
         <br />
 
-        <button class="info-link" data-info-page="nietplatte">
-          Nietplatte
+        <button class="info-link" data-info-page="schiff">
+          3. Wikingerschiffe
         </button>
         <br />
 
-        <button class="info-link" data-info-page="klinkerbauweise">
-          Klinkerbauweise
+        <button class="info-link" data-info-page="chronik">
+          4. Chronik des Regino von Prüm
         </button>
+        <br />
       </div>
     `
   },
@@ -47,11 +53,15 @@ const infoPages = {
       <div class="info-panel-content-section">
         <img
           class="info-image"
-          src="/webXR_academy/staticfiles/images/museumsniet.png"
+          src="/webXR_academy/staticfiles/images/museumsniet.jpg"
           alt="Schiffsniet im Kultur- und Stadthistorischen Museum Duisburg"
         /> 
         <p>
-          Der gefundene Schiffsniet ist im Kultur- und Stadthistorischen Museum Duisburg ausgestellt.
+          Der gefundene Schiffsniet ist im Kultur- und Stadthistorischen Museum Duisburg ausgestellt. 
+          Dort wurde er         
+          <button class="info-link" data-info-page="restauration">
+            restauriert und präpariert
+          </button>.
         </p>
 
         <h2>1. Herkunftsmöglichkeiten und Unterschied zu friesischen Schiffsnieten</h2>
@@ -61,14 +71,12 @@ const infoPages = {
         <h2>2. Besonderheit und Funktionsweise</h2>
         <h3>Klingerbau</h3>
         <p>
-          Ein Schiffsniet verbindet
-          <button class="info-link" data-info-page="nietplatte">
-            die Nietplatte
-          </button>
-          mit der Planke eines
-          <button class="info-link" data-info-page="klinkerbauweise">
-            klinkergebauten Schiffes
-          </button>.
+          Ein Schiffsniet verbindet mehrere Planken eines Schiffes miteinander. In der         
+          <button class="info-link" data-info-page="schiff">
+          wikingischen Schiffsbauweise
+        </button> 
+        überlappen sich die Planken, wodurch das Schiff stabil und gleichzeitig beweglich genug ist, um den Kräften von Wellen zu widerstehen. Diese Bauweise wird als
+            Klinkerbau bezeichnet.
         </p>
           <video id="Schiffsniet_klinkerbauweise" width="100%" controls>
             <source src="/webXR_academy/staticfiles/videos/Schiffsniet_Klinkerbauweise_komp.mp4" type="video/mp4">
@@ -79,13 +87,13 @@ const infoPages = {
      <h3>Beleg für Wikingeraktivitäten in Duisburg</h3>
         <p>
           Der Schiffsniet aus Duisburg wird dem 9. Jahrhundert zugeordnet und ist ein Zeugnis für Wikingeraktiviäten in Duisburg. Er zeigt, dass die Wikinger nicht nur in Skandinavien, sondern auch in anderen Teilen Europas präsent waren und dort Handel trieben. Zusammen mit weiteren Funden, wie verbrannte Häuser und Skelette, die in der selben Erdschichttiefe gefunden wurden, deutet es auf Handel oder räuberischen Überfall hin. Die
-          <button class="info-link" data-info-page="regino">
+          <button class="info-link" data-info-page="chronik">
             Chronik des Regino von Prüm
           </button>
           lässt in diesem Zusammenhang auf einen Überfall der Wikinger auf Duisburg im Jahr 883 schließen.
         </p>
 
-             <h2>4. Bleibende Fragen: Friedlicher Handel oder Räuberischer Überfall?</h2>
+             <h2>4. Bleibende Fragen</h2>
              <h3>Friedlicher Handel oder Räuberischer Überfall?</h3>
              <h3>Weitere wikingische Funde?</h3>
              <p>
@@ -96,7 +104,7 @@ const infoPages = {
     `
   },
 
-  nietplatte: {
+  /* nietplatte: {
     title: "Die Nietplatte",
 
     html: `
@@ -123,8 +131,9 @@ const infoPages = {
       </div>
     `
   },
+  */
 
-  regino: {
+  chronik: {
     title: "Chronik Prüm 884",
 
     html: `
@@ -155,6 +164,7 @@ const infoPages = {
           alt="Holz"
         />
         
+        <h3>Das Video zeigt die besonderen Eigenschaften eines Wikingerschiffes</h3>
         <video id="Vikingship_Hull_Hydrodynamic" width="100%" controls>
             <source src="/webXR_academy/staticfiles/videos/Vikingship_Hull_Hydrodynamic_komp.mp4" type="video/mp4">
             Dein Browser unterstützt kein HTML5-Video.
@@ -164,6 +174,23 @@ const infoPages = {
     `
   },
 
+    restauration: {
+    title: "Arbeiten eines Restaurators",
+
+    html: `
+      <div class="info-panel-content-section">
+                  <p>
+          Präparation von Archaeologischen Funden
+        </p>
+        
+          <video id="nietVideo" width="100%" controls>
+            <source src="/webXR_academy/staticfiles/videos/probeVideo_restauration.mp4" type="video/mp4">
+            Dein Browser unterstützt kein HTML5-Video.
+          </video>
+
+      </div>
+    `
+  },
 
 };
 
