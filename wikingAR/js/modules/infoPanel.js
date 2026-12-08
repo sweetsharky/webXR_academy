@@ -47,13 +47,16 @@ const infoPages = {
       <div class="info-panel-content-section">
         <img
           class="info-image"
-          src="/webXR_academy/staticfiles/images/favicon-16x16.png"
-          alt="Ein Schiffsniet"
-        />
-        <h2>1. Herkunftsmöglichkeiten und Unterschied zu friesischen Schiffsnieten</h1>
-        <p>blabliblub</p>
+          src="/webXR_academy/staticfiles/images/museumsniet.png"
+          alt="Schiffsniet im Kultur- und Stadthistorischen Museum Duisburg"
+        /> Der gefundene Schiffsniet ist im Kultur- und Stadthistorischen Museum Duisburg ausgestellt.
 
-        <h2>2. Besonderheit und Funktionsweise</h1>
+        <h2>1. Herkunftsmöglichkeiten und Unterschied zu friesischen Schiffsnieten</h2>
+        <p>blabliblub</p>
+        <p>Niedriger Kohlenstoffgehalt in Eisen (Zu Beginn der Wikingerzeit)</p>
+
+        <h2>2. Besonderheit und Funktionsweise</h2>
+        <h3>Klingerbau</h3>
         <p>
           Ein Schiffsniet verbindet
           <button class="info-link" data-info-page="nietplatte">
@@ -64,7 +67,13 @@ const infoPages = {
             klinkergebauten Schiffes
           </button>.
         </p>
-     <h2>3. Bedeutung des Fundes</h1>
+          <video id="Schiffsniet_klinkerbauweise" width="100%" controls>
+            <source src="/webXR_academy/staticfiles/videos/Schiffsniet_klinkerbauweise.mp4" type="video/mp4">
+            Dein Browser unterstützt kein HTML5-Video.
+          </video>
+
+     <h2>3. Bedeutung des Fundes</h2>
+     <h3>Beleg für Wikingeraktivitäten in Duisburg</h3>
         <p>
           Der Schiffsniet aus Duisburg wird dem 9. Jahrhundert zugeordnet und ist ein Zeugnis für Wikingeraktiviäten in Duisburg. Er zeigt, dass die Wikinger nicht nur in Skandinavien, sondern auch in anderen Teilen Europas präsent waren und dort Handel trieben. Zusammen mit weiteren Funden, wie verbrannte Häuser und Skelette, die in der selben Erdschichttiefe gefunden wurden, deutet es auf Handel oder räuberischen Überfall hin. Die
           <button class="info-link" data-info-page="regino">
@@ -72,6 +81,14 @@ const infoPages = {
           </button>
           lässt in diesem Zusammenhang auf einen Überfall der Wikinger auf Duisburg im Jahr 883 schließen.
         </p>
+
+             <h2>4. Bleibende Fragen: Friedlicher Handel oder Räuberischer Überfall?</h2>
+             <h3>Friedlicher Handel oder Räuberischer Überfall?</h3>
+             <h3>Weitere wikingische Funde?</h3>
+             <p>
+             Die Funde in Duisburg werfen Fragen auf, die bisher nicht abschließend geklärt werden konnten. Waren die Wikinger friedliche Händler, die in Duisburg Handel trieben, oder waren sie räuberische Überfaller, die die Stadt angriffen? Die Chronik des Regino von Prüm und die Zeugnisse verbrannter Häuser und verscharrter Skelettedeutet auf einen Überfall hin, aber es gibt auch Hinweise auf friedlichen Handel. Kann kann uns die gefundene heidnische Bestattungsüberreste des Mercatorviertels mit seinen typischen skandinavischen Grabbeigaben mehr darüber erzählen? --> Scanne dafür den nächsten QR-Code...
+             </p>
+             
       </div>
     `
   },
@@ -119,7 +136,25 @@ const infoPages = {
         </p>
       </div>
     `
-  }
+  },
+
+  schiff: {
+    title: "Ein Wikingerschiff",
+
+    html: `
+      <div class="info-panel-content-section">
+      <img
+          class="info-image"
+          src="/webXR_academy/staticfiles/images/chronik_prüm.png"
+          alt="Chronik des Regino von Prüm aus dem Jahr 884"
+        />
+        <p>
+          Die Chronik des Regino von Prüm beschreibt einen Überfall der Wikinger auf Duisburg im Jahr 883.
+        </p>
+      </div>
+    `
+  },
+
 
 };
 
