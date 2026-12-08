@@ -49,7 +49,10 @@ const infoPages = {
           class="info-image"
           src="/webXR_academy/staticfiles/images/museumsniet.png"
           alt="Schiffsniet im Kultur- und Stadthistorischen Museum Duisburg"
-        /> Der gefundene Schiffsniet ist im Kultur- und Stadthistorischen Museum Duisburg ausgestellt.
+        /> 
+        <p>
+          Der gefundene Schiffsniet ist im Kultur- und Stadthistorischen Museum Duisburg ausgestellt.
+        </p>
 
         <h2>1. Herkunftsmöglichkeiten und Unterschied zu friesischen Schiffsnieten</h2>
         <p>blabliblub</p>
@@ -68,7 +71,7 @@ const infoPages = {
           </button>.
         </p>
           <video id="Schiffsniet_klinkerbauweise" width="100%" controls>
-            <source src="/webXR_academy/staticfiles/videos/Schiffsniet_klinkerbauweise.mp4" type="video/mp4">
+            <source src="/webXR_academy/staticfiles/videos/Schiffsniet_Klinkerbauweise_komp.mp4" type="video/mp4">
             Dein Browser unterstützt kein HTML5-Video.
           </video>
 
