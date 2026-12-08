@@ -24,7 +24,7 @@ const infoPages = {
         <p>Wähle einen Begriff oder ein Objekt aus:</p>
 
         <button class="info-link" data-info-page="schiffsniet">
-          Schiffsniet
+          Schiffsniete der Wikinger
         </button>
         <br />
 
@@ -41,7 +41,7 @@ const infoPages = {
   },
 
   schiffsniet: {
-    title: "Der Schiffsniet",
+    title: "Schiffsniete der Wikinger",
 
     html: `
       <div class="info-panel-content-section">
@@ -50,7 +50,10 @@ const infoPages = {
           src="/webXR_academy/staticfiles/images/favicon-16x16.png"
           alt="Ein Schiffsniet"
         />
+        <h2>1. Herkunftsmöglichkeiten und Unterschied zu friesischen Schiffsnieten</h1>
+        <p>blabliblub</p>
 
+        <h2>2. Besonderheit und Funktionsweise</h1>
         <p>
           Ein Schiffsniet verbindet
           <button class="info-link" data-info-page="nietplatte">
@@ -61,9 +64,13 @@ const infoPages = {
             klinkergebauten Schiffes
           </button>.
         </p>
-
+     <h2>3. Bedeutung des Fundes</h1>
         <p>
-          Der Schiffsniet aus Duisburg wird dem 9. Jahrhundert zugeordnet.
+          Der Schiffsniet aus Duisburg wird dem 9. Jahrhundert zugeordnet und ist ein Zeugnis für Wikingeraktiviäten in Duisburg. Er zeigt, dass die Wikinger nicht nur in Skandinavien, sondern auch in anderen Teilen Europas präsent waren und dort Handel trieben. Zusammen mit weiteren Funden, wie verbrannte Häuser und Skelette, die in der selben Erdschichttiefe gefunden wurden, deutet es auf Handel oder räuberischen Überfall hin. Die
+          <button class="info-link" data-info-page="regino">
+            Chronik des Regino von Prüm
+          </button>
+          lässt in diesem Zusammenhang auf einen Überfall der Wikinger auf Duisburg im Jahr 883 schließen.
         </p>
       </div>
     `
@@ -95,7 +102,25 @@ const infoPages = {
         </p>
       </div>
     `
+  },
+
+  regino: {
+    title: "Chronik Prüm 884",
+
+    html: `
+      <div class="info-panel-content-section">
+      <img
+          class="info-image"
+          src="/webXR_academy/staticfiles/images/chronik_prüm.png"
+          alt="Chronik des Regino von Prüm aus dem Jahr 884"
+        />
+        <p>
+          Die Chronik des Regino von Prüm beschreibt einen Überfall der Wikinger auf Duisburg im Jahr 883.
+        </p>
+      </div>
+    `
   }
+
 };
 
 export function initInfoPanel() {
