@@ -42,6 +42,22 @@ const infoPages = {
           4. Chronik des Regino von Prüm
         </button>
         <br />
+
+        <button class="info-link" data-info-page="broich">
+          5. Schloss Broich - eine Burg gegen die Wikinger
+        </button>
+        <br />
+
+        <button class="info-link" data-info-page="veranstaltungen">
+          6. Weitere Veranstaltungen: 'Support Your Local Vikings :)'
+        </button>
+        <br />
+
+        <button class="info-link" data-info-page="ueber">
+          7. Über uns - Das Projekt WikingAR
+        </button>
+        <br />
+
       </div>
     `
   },
@@ -99,7 +115,11 @@ const infoPages = {
              <p>
              Die Funde in Duisburg werfen Fragen auf, die bisher nicht abschließend geklärt werden konnten. Waren die Wikinger friedliche Händler, die in Duisburg Handel trieben, oder waren sie räuberische Überfaller, die die Stadt angriffen? Die Chronik des Regino von Prüm und die Zeugnisse verbrannter Häuser und verscharrter Skelettedeutet auf einen Überfall hin, aber es gibt auch Hinweise auf friedlichen Handel. Kann kann uns die gefundene heidnische Bestattungsüberreste des Mercatorviertels mit seinen typischen skandinavischen Grabbeigaben mehr darüber erzählen? --> Scanne dafür den nächsten QR-Code...
              </p>
-             
+             <p> Und was hat das heutige           
+             <button class="info-link" data-info-page="broich">
+                Schloss Broich
+              </button> 
+            mit den Wikingern zu tun?</p>
       </div>
     `
   },
@@ -160,7 +180,7 @@ const infoPages = {
         </p>
               <img
           class="info-image"
-          src="/webXR_academy/staticfiles/images/wikingerschiffsholz.png"
+          src="/webXR_academy/staticfiles/images/wikingerschiffsholz.jpg"
           alt="Holz"
         />
         
@@ -171,11 +191,11 @@ const infoPages = {
           </video>
 
 
-          <h3>Steering Ore: Das Steuerruder eines Wikingerschiffs</h3>
-        <video id="Viking_Rudder_komp" width="100%" controls>
-            <source src="/webXR_academy/staticfiles/videos/Viking_Rudder_komp.mp4" type="video/mp4">
-            Dein Browser unterstützt kein HTML5-Video.
-          </video>
+          <h3 id="steering-ore">Steering Ore: Das Steuerruder eines Wikingerschiffs</h3>
+            <video id="Viking_Rudder_komp" width="100%" controls>
+              <source src="/webXR_academy/staticfiles/videos/Viking_Rudder_komp.mp4" type="video/mp4">
+              Dein Browser unterstützt kein HTML5-Video.
+            </video>
       </div>
     `
   },
@@ -194,6 +214,40 @@ const infoPages = {
             Dein Browser unterstützt kein HTML5-Video.
           </video>
 
+      </div>
+    `
+  },
+
+    broich: {
+    title: "Schloss Broich - eine Burg gegen die Wikinger",
+
+    html: `
+      <div class="info-panel-content-section">
+                  <p></p>
+      
+      </div>
+    `
+  },
+
+
+      veranstaltungen: {
+    title: "Weitere Veranstaltungen: 'Support Your Local Vikings'",
+
+    html: `
+      <div class="info-panel-content-section">
+                  <p>Verlinkung zu aktuellen Veranstaltungen</p>
+      
+      </div>
+    `
+  },
+
+    ueber: {
+    title: "Über Uns - Das Projekt WikingAR",
+
+    html: `
+      <div class="info-panel-content-section">
+                  <p>Verlinkung zu aktuellen Veranstaltungen</p>
+      
       </div>
     `
   },
@@ -223,8 +277,8 @@ export function initInfoPanel() {
     openInfoPage(link.dataset.infoPage);
   });
 }
-
-export function openInfoPanel(pageId = "overview") {
+// Funktion zum Öffnen des Informationspanels mit optionaler Seiten- (pageId) und Abschnittsangabe(sextionId)
+export function openInfoPanel(pageId = "overview", sectionId = null) {
   if (!infoPanel) {
     initInfoPanel();
   }
@@ -234,9 +288,19 @@ export function openInfoPanel(pageId = "overview") {
   pageHistory = [];
   infoPanel.style.display = "flex";
 
-    startItem5ReadingTimer();
-
+  startItem5ReadingTimer();
   openInfoPage(pageId, false);
+
+  if (sectionId) {
+    requestAnimationFrame(() => {
+      infoContent
+        .querySelector(`#${sectionId}`)
+        ?.scrollIntoView({
+          behavior: "smooth",
+          block: "start"
+        });
+    });
+  }
 }
 
 export function closeInfoPanel() {

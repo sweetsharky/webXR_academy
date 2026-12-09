@@ -79,6 +79,7 @@ const fullTexts = [
               'Hilf uns mit und baue das Wikingerschiff fertig. Greife dazu die Schiffsniete und bringe sie an die richtige Stelle zu den Brettern!',
               'Super! Du hast dein erstes Wikingerschiff gebaut!', 
               'Laut Regino von Prüm sollen die Normannen im Jahr 883 Duisburg überfallen haben! Die Erdschicht, in dem der Schiffsniet gefunden wurde, ist genau dieser Zeit (dem 9. Jahrhundert) zuzuordnen. Es wurden nämlich Keramikgefäße gefunden, die genau aus dieser Zeit stammen.',
+              'Erkunde nun weiter das Schiff!',
               //'Ist dieser Schiffsniet also ein Zeugnis davon, dass die Wikinger tatsächlich hier gewesen sind und Duisburg überfallen haben?!',
               //`Verdichten sich die Informationen über den Aufenthalt der Wikinger, oder ist es doch eher unwahrscheinlich, dass sie Duisburg überfallen haben? Finde es heraus, indem du weitere duisburger Funde erkundest!`,
               //'Erkunde nun das Schiff und sprich mit Björn über friedliches Handeln in Duisburg oder mit Bjarne über einen kämpferischen Überfall auf Duisburg',
@@ -135,7 +136,9 @@ function showPage(pageIndex) {
                       } else if (currentStep === 9) {
                         models["Schiff"].visible = true;
                         nextStepButton.style.display = "block";
-                      
+                      } else if (currentStep === 10) {
+                        openInfoPanel("schiff", "steering-ore");
+                        nextStepButton.style.display = "block";
                       } else if (currentStep < fullTexts.length - 1) {//Wenn am Ende aller weiteren Texte, dann...
                         nextStepButton.style.display = "block"; // neuen Button für Lernschritt zeigen
                       }
