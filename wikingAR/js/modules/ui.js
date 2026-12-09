@@ -69,17 +69,17 @@ function toggleModel(name) {
 const fullTexts = [
   'Hallo angehender Archäologe!',
               'Vor dir siehst Du zwei Artefakte, die 1990 bei Ausgrabungen genau hier in der Archäologischen-Zone gefunden wurden.',
-              'Gehe näher an die Artefakten heran, wenn du sie zu erkunden möchtest!',
+              'Gehe näher an die Artefakten heran, wenn du sie erkunden möchtest!',
 
               'Genau hier haben mein Archäologen-Team und ich diese Metallstücke tief in der Erde gefunden. Hilf mir und befreie sie über drag&drop von der Korrosion!',
-              'Wenn du möchtest, kannst du sie mithilfe des Touchscreen beliebig drehen und ausrichten.',
+              //'Wenn du möchtest, kannst du sie mithilfe des Touchscreen beliebig drehen und ausrichten.',
               'Was glaubst du, wozu diese Metallstücke gehören könnten?',
-              'Genau! Diese alten Metallstück sind Teil von einem Schiff! Es handelt sich um einen Nagel mit Platte und eine einzelne Platte. Typischerweise wurden sie von den Normannen im skandinavischen Raum genutzt, um Schiffsplanken miteinander zu verbinden. Diese Art und Weise Bretter zu überlappen, nennt man Klinkerbauweise. Das Schiff ist damit im Wasser gleichzeitig stabil und beweglich genug, um die Kräfte der Wellen auszugleichen!',
+              'Genau! Diese alten Metallstück sind Teil von einem Schiff! Es handelt sich um einen Nagel mit Platte und eine einzelne Platte. Typischerweise wurden sie von den Wikingern im skandinavischen Raum genutzt, um Schiffsplanken miteinander zu verbinden.', //Diese Art und Weise Bretter zu überlappen, nennt man Klinkerbauweise. Das Schiff ist damit im Wasser gleichzeitig stabil und beweglich genug, um die Kräfte der Wellen auszugleichen!
 
               'Vor dir siehst du einen Teil eines Wikingerschiffs aus dem 9. Jahrundert.', 
               'Hilf uns mit und baue das Wikingerschiff fertig. Greife dazu die Schiffsniete und bringe sie an die richtige Stelle zu den Brettern!',
               'Super! Du hast dein erstes Wikingerschiff gebaut!', 
-              'Laut Regino von Prüm sollen die Normannen im Jahr 883 Duisburg überfallen haben! Die Erdschicht, in dem der Schiffsniet gefunden wurde, ist genau dieser Zeit (dem 9. Jahrhundert) zuzuordnen. Es wurden nämlich Keramikgefäße gefunden, die genau aus dieser Zeit stammen.',
+              //'Laut Regino von Prüm sollen die Normannen im Jahr 883 Duisburg überfallen haben! Die Erdschicht, in dem der Schiffsniet gefunden wurde, ist genau dieser Zeit (dem 9. Jahrhundert) zuzuordnen. Es wurden nämlich Keramikgefäße gefunden, die genau aus dieser Zeit stammen.',
               'Erkunde nun weiter das Schiff!',
               //'Ist dieser Schiffsniet also ein Zeugnis davon, dass die Wikinger tatsächlich hier gewesen sind und Duisburg überfallen haben?!',
               //`Verdichten sich die Informationen über den Aufenthalt der Wikinger, oder ist es doch eher unwahrscheinlich, dass sie Duisburg überfallen haben? Finde es heraus, indem du weitere duisburger Funde erkundest!`,
@@ -128,16 +128,16 @@ function showPage(pageIndex) {
                 nextButton.style.display = "block";  // normale Weiter-Page
               } else {     // wir sind am Ende eines Textes
                 //Wenn am Ende des ersten Textes, dann...
-                      if (currentStep === 5) {
+                      if (currentStep === 4) {
                         document.querySelector('.item2_1').style.display = 'block';
-                      } else if (currentStep === 6) {
+                      } else if (currentStep === 5) {
                         openInfoPanel('overview');
                         models["boatPart_wRivets"].visible = true;
                         nextStepButton.style.display = "block";
-                      } else if (currentStep === 9) {
+                      } else if (currentStep === 8) {
                         models["Schiff"].visible = true;
                         nextStepButton.style.display = "block";
-                      } else if (currentStep === 10) {
+                      } else if (currentStep === 9) {
                         openInfoPanel("schiff", "steering-ore");
                         nextStepButton.style.display = "block";
                       } else if (currentStep < fullTexts.length - 1) {//Wenn am Ende aller weiteren Texte, dann...
