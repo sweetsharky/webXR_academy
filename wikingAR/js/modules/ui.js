@@ -3,6 +3,7 @@
 // ============================================================
 // UI-Panel/Icons/Video-Panel, Modell-Toggles,
 // Typing/Text-Lernschritte (Typewriter + Pagination + Triggers)
+// hier wird der "Lernflow" definiert, der die Lernschritte steuert
 // ============================================================
 
 import { models } from './models.js';
@@ -32,13 +33,13 @@ function handleIconAction(action, event) {
 
     case 'showShip':
       //Funktion einfügen, um beim Klick was auszulösen
-      openInfoPanel('schiff');
+      openInfoPanel('overview');
       break;
 
     case 'showNiet':
       // beliebige Aktion, z. B. Panel öffnen
       //document.querySelector('.item2_1').style.display = 'block';
-      openInfoPanel('nietplatte');
+            openInfoPanel('schiff', 'steering-ore');
       break;
   }
 }
