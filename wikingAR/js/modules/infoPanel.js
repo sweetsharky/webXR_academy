@@ -245,6 +245,11 @@ const infoPages = {
 
     html: `
       <div class="info-panel-content-section">
+
+      <h2> Weiterhin viele Fragen/Spekulationen der Forschung</h2>
+      <p> welche Fragen hast du, was ist dir noch unklar?</p>
+      <h3> Szenarien der Forschung, weshalb diese Funde es bis nach Duisburg geschafft haben. --> Dispargum-Magazin zitieren</h3>
+
       <h2> Waren die Wikinger in Dusiburg?</h2>            
       <p>Einige gefundene Zeugnisse deuten darauf hin, dass der Wikingeraufenthalt, der in der Chronik des Regino von Prüm beschrieben wird, tatsächlich in Duisburg stattgefunden hat.</p>
       <p>Zeil wohlmöglich Essen Werden (Kloster des Hl. Luidger) an der Ruhr und Stift Essen</p>
