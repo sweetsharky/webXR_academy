@@ -48,15 +48,26 @@ const infoPages = {
         </button>
         <br />
 
+        <button class="info-link" data-info-page="fazit">
+          6. Fazit - Waren die Wikinger im Ruhrgebiet?
+        </button>
+        <br />
+
+        <button class="info-link" data-info-page="weitere">
+          7. Weitere möglicherweise wikingische Funde in Duisburg
+        </button>
+        <br />
+
         <button class="info-link" data-info-page="veranstaltungen">
-          6. Weitere Veranstaltungen: 'Support Your Local Vikings :)'
+          8. Weitere Veranstaltungen: 'Support Your Local Vikings :)'
         </button>
         <br />
 
         <button class="info-link" data-info-page="ueber">
-          7. Über uns - Das Projekt WikingAR
+          9. Über uns - Das Projekt WikingAR
         </button>
         <br />
+
 
       </div>
     `
@@ -224,6 +235,35 @@ const infoPages = {
     html: `
       <div class="info-panel-content-section">
                   <p></p>
+      
+      </div>
+    `
+  },
+
+    fazit: {
+    title: "Fazit - Waren die Wikinger im Ruhrgebiet?",
+
+    html: `
+      <div class="info-panel-content-section">
+      <h2> Waren die Wikinger in Dusiburg?</h2>            
+      <p>Einige gefundene Zeugnisse deuten darauf hin, dass der Wikingeraufenthalt, der in der Chronik des Regino von Prüm beschrieben wird, tatsächlich in Duisburg stattgefunden hat.</p>
+      <p>Zeil wohlmöglich Essen Werden (Kloster des Hl. Luidger) an der Ruhr und Stift Essen</p>
+
+      <h2> Wikinger immer nur Räuber gewesen? Überfall oder Handel?</h2>            
+      <p>Wahrscheinlich beides, aber Überreste verbrannter Häuser... und Zeitzeugenberichte fürchten die "Nordmänner" --> Burg Broich und andere ziele entlang des Rheins in dieser Zeit --> bilder</p>
+
+      </div>
+    `
+  },
+
+  
+    weitere: {
+    title: "Weitere möglicherweise wikingische Funde in Duisburg",
+
+    html: `
+      <div class="info-panel-content-section">
+                  <p>Alter Markt: Verbrannte Überreste und verscharrte Skelette</p>
+                  <p>Mercatorviertel: heidnische Grabstätte mit Beigaben typescher skandinavischer Kultur. Unteranderem:Feuerstahlbeschlag, Steigbügel, Henkel eines Wassereimers, runde Schildbuckel </p>
       
       </div>
     `
