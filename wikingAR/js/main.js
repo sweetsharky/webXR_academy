@@ -12,6 +12,7 @@ import { initInteractions, updateGrabFollowCamera, updatePerFrameCollisionNietpl
 import { initUI, startTextEngine, initFeedbackListener, updatePerFrameUI } from './modules/ui.js';
 import { initTranSeq, updateTranSeq } from './modules/ft_tranSeq.js';
 import { initInfoPanel } from './modules/infoPanel.js';
+import { initOrbs, updateOrbs } from './modules/ft_orbs.js';
 
 // ------------------------------------------------------------
 // Bootstrapping-Reihenfolge --> entspricht Unity's start()!
@@ -21,6 +22,7 @@ initXR(renderer);            // ARButton + Intro/Session Handling
 loadModels(scene);           // GLTFs laden + Registry/Animations
 initUI();    // Buttons/Panels/Video/Modell-Toggles
 initInfoPanel();             // Informationspanel initialisieren
+initOrbs(renderer, camera);  // Orbs erstellen und Interaktion vorbereiten
 
 initFeedbackListener();     //für ft_dragTrigger: Feedback bei korrekter Kollision durch aktivieren einiger Eventlistener
 initInteractions(models, camera, renderer); // Rotation/Drag&Drop/Greifen
@@ -34,6 +36,8 @@ renderer.setAnimationLoop(() => {
   // Start: für natürliche Animation über deltaTime
   // update aller Mixer
   const delta = clock.getDelta();
+  updateOrbs();
+  
   if (mixers.length > 0) {
     for (let i = 0; i < mixers.length; i++) {
       mixers[i].update(delta);
