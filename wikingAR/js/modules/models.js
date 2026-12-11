@@ -36,9 +36,9 @@ export const modelList = [
   scale: 0.0036,
   rotatable: true,
 },
-  {
+  { //https://raw.githubusercontent.com/sweetsharky/media/refs/heads/main/gislinge_viking_boat/scene.gltf
     name: "Schiff",
-    url: "https://raw.githubusercontent.com/sweetsharky/media/refs/heads/main/gislinge_viking_boat/scene.gltf",
+    url: "https://raw.githubusercontent.com/sweetsharky/media/refs/heads/main/Wikingerschiffe/handelsschiff/gislinge_vikingBoat_mit_orbAnker.gltf",
     position: { x: 0, y: -1.5, z: -6.0 },
     rotation: {x: 0, y: 270, z: 0},
     scale: 0.01,
