@@ -89,12 +89,15 @@ function createLabelSprite(text) {
     throw new Error('[ft_orbs] Canvas 2D-Kontext ist nicht verfügbar.');
   }
 
+  context.beginPath();
+  context.roundRect(4, 4, 504, 120, 24);
+
   context.fillStyle = 'rgba(4, 22, 35, 0.9)';
-  context.fillRect(4, 4, 504, 120);
+  context.fill();
 
   context.strokeStyle = '#8be5ff';
   context.lineWidth = 6;
-  context.strokeRect(4, 4, 504, 120);
+  context.stroke();
 
   let fontSize = 50;
   context.textAlign = 'center';
