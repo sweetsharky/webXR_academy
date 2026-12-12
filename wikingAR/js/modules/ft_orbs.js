@@ -5,21 +5,25 @@ import { openInfoPanel } from './infoPanel.js';
 const ORBS = [
   {
     anchorName: 'Anker01',
+    label: 'Ruder',
     imageUrl: '/webXR_academy/staticfiles/images/museumsniet.jpg',
     pageId: 'schiffsniet'
   },
   {
     anchorName: 'Anker02',
+    label: 'Klinkerbauweise',
     imageUrl: '/webXR_academy/staticfiles/images/wikingerschiffsholz.jpg',
     pageId: 'schiff'
   },
   {
     anchorName: 'Anker03',
+    label: 'Burg Broich',
     imageUrl: '/webXR_academy/staticfiles/images/chronik_prüm.png',
     pageId: 'chronik'
   },
   {
     anchorName: 'Anker04',
+    label: 'Bjarne',
     imageUrl: '/webXR_academy/staticfiles/images/feuerstahlbeschlag_duisburg_einzeln.svg',
     pageId: 'weitere'
   }
@@ -27,9 +31,15 @@ const ORBS = [
 
 const ORB_RADIUS_METERS = 0.25;
 
+const LABEL_WIDTH_METERS = 1.4;
+const LABEL_HEIGHT_METERS = 0.32;
+const LABEL_GAP_METERS = 0.05;
+
 let orbsCreated = false;
 let interactionInitialized = false;
 const orbMeshes = [];
+const orbLabels = [];
+const worldPosition = new THREE.Vector3();
 const textureLoader = new THREE.TextureLoader();
 
 function createGlowTexture() {
@@ -69,6 +79,55 @@ function loadOrbTexture(imageUrl) {
   );
 }
 
+function createLabelSprite(text) {
+  const canvas = document.createElement('canvas');
+  canvas.width = 512;
+  canvas.height = 128;
+
+  const context = canvas.getContext('2d');
+  if (!context) {
+    throw new Error('[ft_orbs] Canvas 2D-Kontext ist nicht verfügbar.');
+  }
+
+  context.fillStyle = 'rgba(4, 22, 35, 0.9)';
+  context.fillRect(4, 4, 504, 120);
+
+  context.strokeStyle = '#8be5ff';
+  context.lineWidth = 6;
+  context.strokeRect(4, 4, 504, 120);
+
+  let fontSize = 50;
+  context.textAlign = 'center';
+  context.textBaseline = 'middle';
+
+  do {
+    context.font = `bold ${fontSize}px Arial, sans-serif`;
+    if (context.measureText(text).width <= 460) break;
+    fontSize -= 2;
+  } while (fontSize > 20);
+
+  context.fillStyle = '#ffffff';
+  context.fillText(text, 256, 64);
+
+  const texture = new THREE.CanvasTexture(canvas);
+  texture.encoding = THREE.sRGBEncoding;
+
+  const label = new THREE.Sprite(
+    new THREE.SpriteMaterial({
+      map: texture,
+      transparent: true,
+      depthWrite: false
+    })
+  );
+
+  label.name = `Label_${text}`;
+
+  label.scale.set(LABEL_WIDTH_METERS, LABEL_HEIGHT_METERS, 1);
+  label.renderOrder = 3;
+
+  return label;
+}
+
 const glowMaterial = new THREE.SpriteMaterial({
   map: createGlowTexture(),
   color: 0x8be5ff,
@@ -78,7 +137,7 @@ const glowMaterial = new THREE.SpriteMaterial({
   depthWrite: false
 });
 
-function addOrb(anchor, orbConfig) {
+function addOrb(anchor, orbConfig, scene) {
   const worldScale = new THREE.Vector3();
   anchor.getWorldScale(worldScale);
 
@@ -103,7 +162,7 @@ function addOrb(anchor, orbConfig) {
   );
 
   orb.name = `Orb_${orbConfig.anchorName}`;
-  orb.userData.infoPage = orbConfig.pageId;
+  orb.userData.infoPage = orbConfig.pageId; // Speichert die zugehörige Info-Seite im userData-Objekt, damit sie beim Touch geöffnet werden kann.
   orb.renderOrder = 1;
   anchor.add(orb);
   orbMeshes.push(orb);
@@ -113,6 +172,10 @@ function addOrb(anchor, orbConfig) {
   glow.scale.set(localRadius * 3, localRadius * 3, 1);
   glow.renderOrder = 2;
   anchor.add(glow);
+
+  const label = createLabelSprite(orbConfig.label);
+  scene.add(label);
+  orbLabels.push({ orb, label });
 
   console.info(`[ft_orbs] Orb an "${orbConfig.anchorName}" erstellt.`);
 }
@@ -142,31 +205,41 @@ export function initOrbs(renderer, camera) {
 }
 
 // Im Render-Loop aufrufen. Wartet, bis loadModels() das Schiff geladen hat.
-export function updateOrbs() {
-  if (orbsCreated) return;
-
+export function updateOrbs(scene) {
   const ship = models.Schiff;
   if (!ship) return;
 
-  orbsCreated = true;
   ship.updateWorldMatrix(true, true);
 
-  const missingAnchors = [];
+  if (!orbsCreated) {
+    orbsCreated = true;
+    const missingAnchors = [];
 
-  for (const orbConfig of ORBS) {
-    const anchor = ship.getObjectByName(orbConfig.anchorName);
+    for (const orbConfig of ORBS) {
+      const anchor = ship.getObjectByName(orbConfig.anchorName);
 
-    if (!anchor) {
-      missingAnchors.push(orbConfig.anchorName);
-      continue;
+      if (!anchor) {
+        missingAnchors.push(orbConfig.anchorName);
+        continue;
+      }
+
+      addOrb(anchor, orbConfig, scene);
     }
 
-    addOrb(anchor, orbConfig);
+    if (missingAnchors.length > 0) {
+      console.error(
+        `[ft_orbs] Anker im Schiff-GLTF nicht gefunden: ${missingAnchors.join(', ')}`
+      );
+    }
   }
 
-  if (missingAnchors.length > 0) {
-    console.error(
-      `[ft_orbs] Anker im Schiff-GLTF nicht gefunden: ${missingAnchors.join(', ')}`
+  for (const { orb, label } of orbLabels) {
+    orb.getWorldPosition(worldPosition);
+    label.position.set(
+      worldPosition.x,
+      worldPosition.y + ORB_RADIUS_METERS + LABEL_HEIGHT_METERS / 2 + LABEL_GAP_METERS,
+      worldPosition.z
     );
+    label.visible = ship.visible;
   }
 }

@@ -36,7 +36,7 @@ renderer.setAnimationLoop(() => {
   // Start: für natürliche Animation über deltaTime
   // update aller Mixer
   const delta = clock.getDelta();
-  updateOrbs();
+  updateOrbs(scene); // Orbs erstellen, sobald Schiff geladen ist
   
   if (mixers.length > 0) {
     for (let i = 0; i < mixers.length; i++) {
