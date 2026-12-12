@@ -159,7 +159,7 @@ function addOrb(anchor, orbConfig, scene) {
   const orb = new THREE.Mesh(
     new THREE.SphereGeometry(localRadius, 40, 28),
     new THREE.MeshBasicMaterial({
-      // map: loadOrbTexture(orbConfig.imageUrl), --> falls ich doch wieder die Bild-Textur auf den Orbs einschalten möchte
+      map: loadOrbTexture(orbConfig.imageUrl),
       color: 0x8be5ff
     })
   );
